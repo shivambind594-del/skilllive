@@ -1,0 +1,20 @@
+/* 1. Changed the import to Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* 2. Changed the font-family to Inter */
+  font-family: 'Inter', sans-serif; 
+}
+
+body {
+  background-color: #0b0c10;
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; /* Makes text look sharper on Mac/Windows */
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; outline: none; font-family: 'Inter', sans-serif; }

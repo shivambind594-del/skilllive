@@ -1,0 +1,265 @@
+.profile-container {
+  min-height: 100vh;
+  background-color: #0b0c10;
+  color: white;
+}
+
+.profile-main {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.profile-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* 1. COVER BANNER */
+.cover-banner {
+  height: 200px;
+  width: 100%;
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #f97316 100%);
+  position: relative;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: url('https://www.transparenttextures.com/patterns/cubes.png');
+  opacity: 0.2;
+}
+
+/* 2. PROFILE HEADER */
+.profile-header {
+  padding: 0 40px 30px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.profile-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 6px solid #0b0c10;
+  margin-top: -70px;
+  object-fit: cover;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  background-color: #0b0c10;
+}
+
+.header-info {
+  flex: 1;
+  padding-bottom: 10px;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.name-row h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.verified-badge {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.handle {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.bio {
+  color: #d4d4d8;
+  font-size: 0.95rem;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 15px;
+}
+
+.header-actions button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* 3. STATS BAR */
+.stats-bar {
+  display: flex;
+  gap: 40px;
+  padding: 20px 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.stat {
+  color: #a1a1aa;
+  font-size: 0.9rem;
+}
+
+.stat span {
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-right: 6px;
+}
+
+/* 4. TABS */
+.profile-tabs {
+  display: flex;
+  padding: 0 40px;
+  gap: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: #a1a1aa;
+  padding: 20px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.tab:hover { color: white; }
+.tab.active { color: white; }
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #a855f7;
+  box-shadow: 0 0 10px #a855f7;
+}
+
+/* 5. BENTO GRID */
+.profile-content {
+  padding: 30px 40px;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.bento-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.bento-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #e4e4e7;
+}
+
+.bento-card.large {
+  grid-row: span 2;
+}
+
+/* Activity List (Inside Bento) */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.class-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: white;
+}
+
+.activity-item h4 { font-size: 1rem; margin-bottom: 4px; }
+.activity-item p { font-size: 0.85rem; color: #a1a1aa; }
+
+/* Streak Card */
+.streak-box {
+  text-align: center;
+}
+.fire-icon { font-size: 2rem; }
+.streak-box h2 { font-size: 2.5rem; color: #f97316; margin: 10px 0; }
+.streak-box p { color: #a1a1aa; font-size: 0.9rem; }
+
+/* Skills Card */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tags span {
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* Badges Grid */
+.badges-grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.badge-item {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
