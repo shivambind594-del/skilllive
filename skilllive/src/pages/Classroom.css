@@ -34,30 +34,23 @@
   min-height: 0;
 }
 
+/* FIXED VIDEO WRAPPER */
 .video-wrapper {
   flex: 1;
   background: #000;
   border-radius: 15px;
   position: relative;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  justify-content: center;
-  align-items: center;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-.video-placeholder {
-  color: #52525b;
-}
-
-.participant-count {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  background: rgba(0,0,0,0.7);
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 0.8rem;
+/* Force the Jitsi iframe to fill the container completely */
+.video-wrapper iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: none;
 }
 
 .chat-sidebar {

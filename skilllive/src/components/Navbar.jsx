@@ -1,7 +1,23 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
 export default function Navbar() {
+  const [showRoleMenu, setShowRoleMenu] = useState(false);
+  const navigate = useNavigate();
+
+  // Fake login function
+  const handleRoleSwitch = (role) => {
+    setShowRoleMenu(false);
+    if (role === 'Admin') {
+      navigate('/admin');
+    } else if (role === 'Faculty') {
+      navigate('/create'); // Send faculty to create class
+    } else {
+      navigate('/'); // Send student to home
+    }
+  };
+
   return (
     <nav className="navbar">
       <div className="nav-logo">
@@ -14,11 +30,28 @@ export default function Navbar() {
         <Link to="/my-classes">My Classes</Link>
         <Link to="/leaderboard">Leaderboard</Link>
         <Link to="/profile">Profile</Link>
-        {/* Added Admin Link with a red color to stand out */}
-        <Link to="/admin" style={{ color: '#ef4444', fontWeight: 'bold' }}>Admin</Link>
       </div>
+      
       <div className="nav-actions">
-        <button className="role-btn">Student/Faculty</button>
+        {/* THE DEMO ROLE SWITCHER */}
+        <div className="role-switcher-container">
+          <button 
+            className="role-btn" 
+            onClick={() => setShowRoleMenu(!showRoleMenu)}
+          >
+            Student/Faculty ▼
+          </button>
+          
+          {showRoleMenu && (
+            <div className="role-dropdown">
+              <div className="dropdown-header">Demo Login: Switch Role</div>
+              <button onClick={() => handleRoleSwitch('Student')}>👨‍🎓 Student</button>
+              <button onClick={() => handleRoleSwitch('Faculty')}>👨‍🏫 Faculty</button>
+              <button onClick={() => handleRoleSwitch('Admin')}>🛡️ Admin</button>
+            </div>
+          )}
+        </div>
+
         <button className="icon-btn">⬆</button>
         <button className="icon-btn">⬇</button>
       </div>
