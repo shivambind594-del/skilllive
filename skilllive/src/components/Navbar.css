@@ -1,5 +1,66 @@
-/* Add this to the bottom of Navbar.css */
+/* --- BASE NAVBAR STYLES (Restored) --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  margin: 20px 40px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  position: relative; /* Scrolls away naturally */
+  z-index: 100;
+}
 
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #a855f7, #ec4899, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  font-size: 0.9rem;
+  color: #a1a1aa;
+}
+
+.nav-links a:hover { 
+  color: #fff; 
+}
+
+.nav-actions { 
+  display: flex; 
+  gap: 15px; 
+  align-items: center; 
+}
+
+.role-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- NEW DROPDOWN STYLES --- */
 .role-switcher-container {
   position: relative;
 }
@@ -12,7 +73,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 10px;
-  width: 200px;
+  width: 220px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.5);
   display: flex;
   flex-direction: column;
@@ -38,6 +99,9 @@
   border-radius: 8px;
   font-size: 0.9rem;
   transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+  width: 100%;
 }
 
 .role-dropdown button:hover {
