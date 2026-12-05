@@ -1,103 +1,21 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import {useEffect,useState} from 'react';
+import {Link} from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import {apiFetch} from '../lib/api.js';
 import './MyClasses.css';
-
-export default function MyClasses() {
-  const [activeTab, setActiveTab] = useState('Upcoming');
-
-  return (
-    <div className="myclasses-container">
-      <div className="glow glow-1"></div>
-      <Navbar />
-
-      <main className="myclasses-main">
-        <div className="myclasses-header">
-          <h1>My Classes</h1>
-          <p>Manage your learning journey.</p>
-        </div>
-
-        {/* Tabs */}
-        <div className="myclasses-tabs">
-          <button 
-            className={activeTab === 'Upcoming' ? 'tab active' : 'tab'}
-            onClick={() => setActiveTab('Upcoming')}
-          >
-            Upcoming
-          </button>
-          <button 
-            className={activeTab === 'Joined' ? 'tab active' : 'tab'}
-            onClick={() => setActiveTab('Joined')}
-          >
-            Joined
-          </button>
-          <button 
-            className={activeTab === 'Completed' ? 'tab active' : 'tab'}
-            onClick={() => setActiveTab('Completed')}
-          >
-            Completed
-          </button>
-        </div>
-
-        {/* Content Area */}
-        <div className="myclasses-content">
-          
-          {activeTab === 'Upcoming' && (
-            <div className="class-list-grid">
-              <div className="class-list-card">
-                <div className="list-card-image" style={{ background: 'linear-gradient(45deg, #3b82f644, #000)' }}>
-                  <span className="live-badge">Starts in 2 hours</span>
-                </div>
-                <div className="list-card-body">
-                  <h3>Python for Beginners</h3>
-                  <p>Taught by Prof. Sarah</p>
-                  <div className="list-card-footer">
-                    <span>📅 Today, 6:00 PM</span>
-                    <Link to="/classroom" className="btn-primary small-btn">Join Live</Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'Joined' && (
-            <div className="class-list-grid">
-              <div className="class-list-card">
-                <div className="list-card-image" style={{ background: 'linear-gradient(45deg, #ec489944, #000)' }}>
-                  <span className="live-badge">Ongoing</span>
-                </div>
-                <div className="list-card-body">
-                  <h3>Graphic Design</h3>
-                  <p>Taught by Mike Ross</p>
-                  <div className="list-card-footer">
-                    <span>📅 Started 10 mins ago</span>
-                    <Link to="/classroom" className="btn-primary small-btn" style={{ background: '#10b981' }}>Join Now</Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'Completed' && (
-            <div className="class-list-grid">
-              <div className="class-list-card">
-                <div className="list-card-image" style={{ background: 'linear-gradient(45deg, #8b5cf644, #000)' }}>
-                  <span className="live-badge">Completed</span>
-                </div>
-                <div className="list-card-body">
-                  <h3>Public Speaking</h3>
-                  <p>Taught by Dr. Anjali</p>
-                  <div className="list-card-footer">
-                    <span>📅 Finished 2 days ago</span>
-                    <Link to="/feedback" className="btn-secondary small-btn">Rate Class</Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-        </div>
-      </main>
-    </div>
-  );
+export default function MyClasses(){
+  const [activeTab,setActiveTab]=useState('Upcoming');const [classes,setClasses]=useState([]);const [loading,setLoading]=useState(true);const [error,setError]=useState('');
+  useEffect(()=>{let active=true;apiFetch('/classes/mine').then(d=>{if(active)setClasses(d.classes)}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[]);
+  const visible=classes.filter(c=>activeTab==='Upcoming'?(c.status==='scheduled'||c.status==='live'):activeTab==='Joined'?c.relation==='participant':c.status==='completed');
+  return <div className="myclasses-container"><div className="glow glow-1"></div><Navbar/><main className="myclasses-main">
+    <div className="myclasses-header"><h1>My Classes</h1><p>Your classes saved to your SkillLive account.</p></div>
+    <div className="myclasses-tabs" role="tablist">{['Upcoming','Joined','Completed'].map(tab=><button key={tab} role="tab" aria-selected={activeTab===tab} className={activeTab===tab?'tab active':'tab'} onClick={()=>setActiveTab(tab)}>{tab}</button>)}</div>
+    {loading&&<p>Loading your classes…</p>}{error&&<p role="alert" className="classes-error">{error}</p>}
+    {!loading&&!error&&!visible.length&&<div className="no-results"><h2>No classes here yet</h2><p>Create a class or join one from Explore.</p><Link to="/explore" className="btn-primary small-btn">Explore classes</Link></div>}
+    {!loading&&!error&&visible.length>0&&<div className="class-list-grid">{visible.map(c=><div className="class-list-card" key={c.id}>
+      <div className="list-card-image"><span className="live-badge">{c.status}</span></div>
+      <div className="list-card-body"><h3>{c.title}</h3><p>{c.host_name} · {c.category} · {c.relation}</p>
+        <div className="list-card-footer"><span>{new Date(c.starts_at).toLocaleString()} · {c.duration_min} min</span><Link to={'/class/'+c.id} className="btn-primary small-btn">{c.status==='live'?'Open class':'View class'}</Link></div>
+      </div></div>)}</div>}
+  </main></div>
 }

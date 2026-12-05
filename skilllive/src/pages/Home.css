@@ -103,3 +103,7 @@
   justify-content: space-between;
   align-items: center;
 }
+.home-container{isolation:isolate}
+.glow{pointer-events:none}
+@media(max-width:960px){.hero-title{font-size:clamp(3rem,7vw,4rem)}.classes-section{padding:36px clamp(24px,5vw,60px)}.classes-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
+@media(max-width:680px){.hero{padding:72px 16px 42px}.hero-title{font-size:clamp(2.2rem,9vw,3.2rem)}.hero-buttons{flex-wrap:wrap;gap:12px}.btn-primary,.btn-secondary{padding:13px 20px}.classes-section{padding:30px 16px}.classes-grid{grid-template-columns:1fr;gap:16px}.card-image{height:150px}}

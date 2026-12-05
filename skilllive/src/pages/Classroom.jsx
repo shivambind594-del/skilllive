@@ -1,68 +1,54 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { JitsiMeeting } from '@jitsi/react-sdk';
+import { useAuth } from '../context/AuthContext.jsx';
+import { apiFetch } from '../lib/api.js';
 import './Classroom.css';
 
 export default function Classroom() {
-  const roomName = 'SkillLive-Hackathon-Demo-123'; 
-  
-  const studentProfileName = 'Alex Student';
-
+  const [params] = useSearchParams();
+  const classId = params.get('classId');
+  const { user } = useAuth();
   const [isInstructor, setIsInstructor] = useState(false);
-  const [accessCode, setAccessCode] = useState('');
+  const [classTitle, setClassTitle] = useState('SkillLive Classroom');
   const [error, setError] = useState('');
   const [hasJoined, setHasJoined] = useState(false);
 
-  const SECRET_FACULTY_CODE = 'PARUL2026';
+  useEffect(() => {
+    if (!classId) return undefined;
+    let active = true;
+    apiFetch('/classes/' + classId)
+      .then((data) => {
+        if (active) {
+          setIsInstructor(Boolean(data.class.is_host));
+          setClassTitle(data.class.title);
+        }
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.message);
+      });
+    return () => { active = false; };
+  }, [classId]);
 
-  const handleJoin = (e) => {
-    e.preventDefault();
-    if (accessCode === SECRET_FACULTY_CODE) {
-      setIsInstructor(true);
-    } else if (accessCode !== '') {
-      setError('Invalid code. Joining as student.');
-      setIsInstructor(false);
-    }
-    setHasJoined(true);
-  };
-
+  const roomName = classId ? 'SkillLive-Class-' + classId : 'SkillLive-Hackathon-Demo-123';
+  const displayName = user?.displayName || user?.username || 'SkillLive learner';
   const handleLeave = () => {
-    const confirmLeave = window.confirm("Are you sure you want to exit the live class?");
-    if (confirmLeave) {
-      window.location.href = '/feedback';
+    if (window.confirm('Are you sure you want to exit the live class?')) {
+      window.location.href = '/my-classes';
     }
   };
 
   if (!hasJoined) {
     return (
-      <div className="classroom-container" style={{ justifyContent: 'center', alignItems: 'center' }}>
-        <div className="join-screen" style={{
-          background: 'rgba(255,255,255,0.05)', padding: '40px', borderRadius: '20px',
-          border: '1px solid rgba(255,255,255,0.1)', width: '400px', textAlign: 'center'
-        }}>
-          <h1 style={{ marginBottom: '10px' }}>Join Live Class</h1>
-          <p style={{ color: '#a1a1aa', marginBottom: '30px' }}>Skill Live Hackathon Demo 123</p>
-          
-          <form onSubmit={handleJoin} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-            <input 
-              type="text" 
-              placeholder="Enter Faculty Code (or leave blank)" 
-              value={accessCode}
-              onChange={(e) => setAccessCode(e.target.value)}
-              style={{
-                padding: '15px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.2)',
-                background: 'rgba(0,0,0,0.3)', color: 'white', fontSize: '1rem', textAlign: 'center'
-              }}
-            />
-            {error && <p style={{ color: '#ef4444', fontSize: '0.9rem' }}>{error}</p>}
-            
-            <button type="submit" className="btn-primary" style={{ padding: '15px', fontSize: '1rem' }}>
-              Join Meeting
-            </button>
-          </form>
-          
-          <p style={{ color: '#71717a', fontSize: '0.8rem', marginTop: '20px' }}>
-            Hint: Leave blank to join as a student.
-          </p>
+      <div className="classroom-container classroom-join">
+        <div className="join-screen">
+          <h1>Join Live Class</h1>
+          <p>{classTitle}</p>
+          <p className="camera-hint">Allow camera and microphone access when your browser asks. You can also turn them on from the meeting toolbar.</p>
+          {error && <p role="alert" className="classroom-error">{error}</p>}
+          <button onClick={() => setHasJoined(true)} className="btn-primary">
+            Join as {isInstructor ? 'Host' : 'Student'}
+          </button>
         </div>
       </div>
     );
@@ -72,48 +58,28 @@ export default function Classroom() {
     <div className="classroom-container">
       <header className="class-header">
         <div className="logo">SkillLive</div>
-        <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
-          
-          <div style={{ 
-            color: isInstructor ? '#10b981' : '#a1a1aa', 
-            fontSize: '0.9rem', 
-            fontWeight: 'bold' 
-          }}>
-            {isInstructor ? '🟢 Instructor (You)' : `⚪ ${studentProfileName}`}
+        <div className="class-header-actions">
+          <div className={isInstructor ? 'class-user is-host' : 'class-user'}>
+            {isInstructor ? 'Host: ' : ''}{displayName}
           </div>
-          
-          <button onClick={handleLeave} className="leave-btn">
-            Leave Class
-          </button>
+          <button onClick={handleLeave} className="leave-btn">Leave Class</button>
         </div>
       </header>
-
       <main className="class-main">
-        <div className="video-wrapper" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="video-wrapper">
           <JitsiMeeting
-            domain="meet.ffmuc.net"
+            domain="meet.jit.si"
             roomName={roomName}
             configOverwrite={{
-              startWithAudioMuted: !isInstructor, 
-              startWithVideoMuted: !isInstructor,
+              startWithAudioMuted: true,
+              startWithVideoMuted: false,
               disableModeratorIndicator: true,
-              startScreenSharing: isInstructor,
               enableEmailInStats: false,
               requireDisplayName: false,
-              
-              // HIDE AUDIO LEVELS TO REMOVE THE MIC ICON
               disableAudioLevels: true,
               hideConferenceSubject: true,
-
-              // Keep the pre-join screen but hide the name input
-              prejoinConfig: {
-                enabled: true,
-                hideDisplayName: true,
-              },
-              
-              toolbarButtons: isInstructor 
-                ? ['camera', 'microphone', 'desktop', 'fullscreen'] 
-                : [] // Student has ZERO Jitsi buttons
+              prejoinConfig: { enabled: true, hideDisplayName: true },
+              toolbarButtons: ['camera', 'microphone', 'chat', 'desktop', 'fullscreen', 'hangup']
             }}
             interfaceConfigOverwrite={{
               DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
@@ -121,36 +87,24 @@ export default function Classroom() {
               HIDE_INVITE_MORE_HEADER: true,
               DISABLE_FOCUS_INDICATOR: true,
               SHOW_JITSI_WATERMARK: false,
-              DEFAULT_BACKGROUND: '#09090b',
+              DEFAULT_BACKGROUND: '#09090b'
             }}
-            userInfo={{
-              displayName: isInstructor ? 'Instructor (You)' : studentProfileName, 
-            }}
-            getIFrameRef={(iframeRef) => {
-              iframeRef.style.height = '100%';
-              iframeRef.style.width = '100%';
-              iframeRef.style.borderRadius = '15px';
+            userInfo={{ displayName }}
+            getIFrameRef={(iframe) => {
+              iframe.style.height = '100%';
+              iframe.style.width = '100%';
+              iframe.style.border = '0';
             }}
           />
         </div>
-
-        <div className="chat-sidebar">
-          <h3>Live Chat</h3>
+        <aside className="chat-sidebar classroom-help">
+          <h3>{classTitle}</h3>
           <div className="chat-messages">
-            <div className="message">
-              <span className="name">Emmove #H</span>
-              <p>How just share my lestructor?</p>
-            </div>
-            <div className="message">
-              <span className="name">Mato Hasey</span>
-              <p>Welcome to classy ste!ming!</p>
-            </div>
+            <p><strong>Turn on your camera</strong></p>
+            <p>Use the camera button in the meeting toolbar. If the browser asks, choose Allow for camera and microphone access.</p>
+            <p>The chat button in the meeting toolbar opens the live room chat.</p>
           </div>
-          <div className="chat-input-area">
-            <input type="text" placeholder="Send a message..." />
-            <button className="send-btn">➤</button>
-          </div>
-        </div>
+        </aside>
       </main>
     </div>
   );

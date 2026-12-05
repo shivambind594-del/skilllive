@@ -1,16 +1,25 @@
-# React + Vite
+# SkillLive
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Start the backend in one terminal:
+    cd server
+    npm ci
+    copy .env.example .env
+    npm run dev
 
-Currently, two official plugins are available:
+Start the frontend in a second terminal from this folder:
+    npm run dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Open the Vite address printed by the frontend and choose Sign up or Log in.
+The example server settings use PostgreSQL role skilllive, password devpass, and database skilllive. Adjust server/.env if your local database differs.
+LiveKit and SMTP need provider credentials. The existing video screen still uses Jitsi.
+## Faculty approval
 
-## React Compiler
+New accounts start as students. To request teaching access, log in as a student and submit the faculty form from Profile. An administrator reviews the institution, department, institutional email, and verification details before approving the request. Approved accounts can choose Faculty at login and use the Faculty Mode switch to create classes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+To bootstrap the first administrator on a local installation, first register your own account. Then, from the server folder, run:
 
-## Expanding the Oxlint configuration
+    npm run set-role -- your-email@example.com admin
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Sign out and back in after changing your role. Keep administrator access limited to trusted people.
+Admins can add trusted moderator accounts from the Admin page using an existing student account email. Moderators can share faculty application reviews; only admins can add or remove moderators. The current dashboard does not include a report-review screen.
+See the repository-level README and the documentation folder for the full system overview, admin guide, and policy draft.
